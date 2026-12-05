@@ -1,0 +1,24 @@
+# Parcel Label Audit Skill
+
+面单图片整理与独立审计的 Codex 技能。
+
+当前版本：**1.1**
+
+每次发布更新时，版本号依次递增第二段：`1.1` → `1.2` → `1.3`……；`1.9` 后为 `1.10`。同步更新 `SKILL.md` frontmatter、此处版本号和 `CHANGELOG.md`，并为每次发布单独提交。
+
+## 内容
+
+- `SKILL.md`：整理原则、表格字段规则、重复处理和保存后独立审计清单。
+
+## 安装
+
+将此文件夹复制到 Codex 的个人技能目录：
+
+- Windows：`%USERPROFILE%\.codex\skills\parcel-label-audit\SKILL.md`
+- macOS/Linux：`~/.codex/skills/parcel-label-audit/SKILL.md`
+
+重新启动或刷新 Codex 后，技能会根据描述自动匹配面单整理与审计任务；也可以在提示中明确提及 `parcel-label-audit`。
+
+## 适用范围
+
+本技能给出整理与审计规则，不内置 OCR 引擎，也不会替代对原始面单图像的核验。任何不能从该运单自己的清晰图片确认的信息都不应猜填。

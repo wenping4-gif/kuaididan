@@ -2,7 +2,7 @@
 name: parcel-label-audit
 description: Organize and independently audit parcel shipping labels from image folders into spreadsheets. Use when extracting recipient, waybill, phone suffix, address, purchased items, quantities, image filenames, duplicate counts, or audit workflows from shipping-label photos.
 metadata:
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Parcel Label Organization and Audit
@@ -11,9 +11,10 @@ Use this skill for parcel-label photo batches that need a structured ledger and 
 
 ## Version updates
 
-- The current release is `1.1`.
-- For each published update, keep the first number at `1` and increment the second number by one: `1.1` → `1.2` → `1.3` and so on (`1.10` follows `1.9`).
-- Update the version in this frontmatter, the repository README, and the changelog together. Each release must have a matching changelog entry and Git commit.
+- The current release is `1.2`.
+- Every skill update must create a new release version. Keep the first number at `1` and increment the second number by one: `1.1` → `1.2` → `1.3` and so on (`1.10` follows `1.9`). Never overwrite or reuse a released version number.
+- For each release, update this frontmatter, the repository README, and the changelog; archive that release's `SKILL.md`, `README.md`, and `CHANGELOG.md` under `versions/<version>/`; create a matching Git commit and `v<version>` tag; then push the commit and tag to the configured Gitee repository.
+- Preserve older version directories and tags. Keep the root `SKILL.md` as the current installable version.
 
 ## Source-of-truth rules
 
