@@ -2,7 +2,7 @@
 name: parcel-label-audit
 description: Organize and independently audit parcel shipping labels from image folders into spreadsheets. Use when extracting recipient, waybill, phone suffix, address, purchased items, quantities, image filenames, duplicate counts, or audit workflows from shipping-label photos.
 metadata:
-  version: "1.3"
+  version: "1.4"
 ---
 
 # Parcel Label Organization and Audit
@@ -11,7 +11,7 @@ Use this skill for parcel-label photo batches that need a structured ledger and 
 
 ## Version updates
 
-- The current release is `1.3`.
+- The current release is `1.4`.
 - Every skill update must create a new release version. Keep the first number at `1` and increment the second number by one: `1.1` → `1.2` → `1.3` and so on (`1.10` follows `1.9`). Never overwrite or reuse a released version number.
 - For each release, update this frontmatter, the repository README, and the changelog; archive that release's `SKILL.md`, `README.md`, and `CHANGELOG.md` under `versions/<version>/`; create a matching Git commit and `v<version>` tag; then push the commit and tag to the configured Gitee repository.
 - Preserve older version directories and tags. Keep the root `SKILL.md` as the current installable version.
@@ -34,6 +34,16 @@ Use this skill for parcel-label photo batches that need a structured ledger and 
 - Format the ledger as an Excel table with visible filter dropdowns on the header row so users can sort and filter by any column. After export, verify the auto-filter range covers the header and every ledger row and that the filter buttons are enabled.
 - Repeated photos of the exact same waybill are one order. Different waybill numbers remain separate rows even if recipient, address, or phone suffix match. If a requested summary counts repeated suffixes, count occurrences separately without merging or deleting order rows.
 
+## Completeness reconciliation: check for missing orders
+
+Run this as a separate audit gate for every batch, before delivery:
+
+1. Inventory the source image files and retain the exact source count. Build a candidate list of every visible waybill from the whole folder; OCR is a locator, not proof that the folder is complete. Review images with no detected waybill, multiple labels, partial labels, or unclear OCR against the original/enlarged image. Classify unresolved images as duplicate/transition/blank or as an unresolved candidate with filename and reason.
+2. Group repeat photos only by the complete printed waybill number. Separately identify independent label sequences (for example `n/total`) by batch and carrier, and verify every expected position is present exactly once in the candidate set. Flag gaps, repeated positions with conflicting waybills, and numbers outside the expected range; do not use sequence labels to merge different waybills.
+3. Reconcile three sets: unique confirmed waybills, ledger waybills, and excluded/incomplete waybills. Every confirmed waybill must occur exactly once in either the ledger or the exclusion list; the ledger and exclusion sets must be disjoint; their union must equal the confirmed set. Report and resolve any missing or extra waybill before delivery.
+4. Explain the difference between source photo count and unique confirmed waybill count using duplicate captures, transition/partial photos, and unresolved candidates. Do not treat matching counts alone as proof of completeness. Match each ledger/exclusion representative filename to its own image and verify the printed waybill there.
+5. Record this reconciliation on the audit sheet: source photo count, candidate image count, unique confirmed waybills, expected/observed sequence counts and any gaps, ledger count, exclusion count, unresolved image candidates, and the result of the set-equality/uniqueness checks. If any candidate remains unresolved, disclose it clearly instead of claiming a complete reconciliation.
+
 ## Independent audit before delivery
 
 After edits, inspect the saved workbook independently of the OCR result. Check:
@@ -47,4 +57,4 @@ After edits, inspect the saved workbook independently of the OCR result. Check:
 7. Every image filename exists and corresponds to the row. Skipped and OCR-misread candidates have an audit reason.
 8. The saved workbook opens, the ledger and audit findings agree, and a final preview shows no clipped or unreadable content.
 
-Record counts and findings in an audit sheet, including source image count, OCR candidates, confirmed labels, included rows, skipped incomplete orders, rejected misreads, corrections made, and check results. Deliver the corrected workbook and summarize unresolved limitations without asking the user to perform routine visual inspection.
+Record counts and findings in an audit sheet, including source image count, OCR candidates, confirmed labels, included rows, skipped incomplete orders, rejected misreads, corrections made, completeness reconciliation (sequence gaps and confirmed/ledger/exclusion set equality), unresolved image candidates, and check results. Deliver the corrected workbook and summarize unresolved limitations without asking the user to perform routine visual inspection.
