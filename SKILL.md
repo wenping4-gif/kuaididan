@@ -2,7 +2,7 @@
 name: parcel-label-audit
 description: Organize and independently audit parcel shipping labels from image folders into spreadsheets. Use when extracting recipient, waybill, phone suffix, address, purchased items, quantities, image filenames, duplicate counts, or audit workflows from shipping-label photos.
 metadata:
-  version: "1.4"
+  version: "1.5"
 ---
 
 # Parcel Label Organization and Audit
@@ -11,18 +11,26 @@ Use this skill for parcel-label photo batches that need a structured ledger and 
 
 ## Version updates
 
-- The current release is `1.4`.
+- The current release is `1.5`.
 - Every skill update must create a new release version. Keep the first number at `1` and increment the second number by one: `1.1` → `1.2` → `1.3` and so on (`1.10` follows `1.9`). Never overwrite or reuse a released version number.
-- For each release, update this frontmatter, the repository README, and the changelog; archive that release's `SKILL.md`, `README.md`, and `CHANGELOG.md` under `versions/<version>/`; create a matching Git commit and `v<version>` tag; then push the commit and tag to the configured Gitee repository.
+- For each release, update this frontmatter, the repository README, and the changelog; archive that release's `SKILL.md`, `README.md`, and `CHANGELOG.md` under `versions/<version>/`; create a matching Git commit and `v<version>` tag; then push the commit and tag to both configured Gitee and GitHub destinations when dual-push is enabled.
 - Preserve older version directories and tags. Keep the root `SKILL.md` as the current installable version.
 
 ## Source-of-truth rules
 
 - The complete waybill number is the key for matching fields and correcting blanks. Verify it from that label's own image. Never copy recipient data, address, product, or quantity from a neighboring label, prior row, or another order.
 - OCR is only a first-pass index. Inspect the original image for every record and enlarge or rotate the crop when useful. Correct clear OCR errors from the image; do not guess uncertain text.
-- A row is eligible only when the required recipient information and purchased-item information can be confirmed from the same order's image. If required information is missing or unreadable after review, omit the entire order and record its waybill, representative image, and reason in the audit sheet. Do not leave a partial row or invent a value.
+- A row is eligible only when required recipient and purchased-item information can be confirmed from that same order’s image. If required information is missing or unreadable after image cross-check, normally omit the order and record its waybill, representative image, and reason in the audit sheet. If the user explicitly asks to restore an incomplete order, include it and mark unresolved fields “未识别”; never invent a value.
 - Record the address as printed. Capture a clearly visible town, township, subdistrict, street, or road when present. Do not infer a missing locality from an incomplete address.
 - Record every purchased product/specification and its quantity. For multiple products, list each product and its own quantity. Never replace a readable quantity with a question mark; if it cannot be confirmed, follow the incomplete-record rule.
+
+## Same-waybill photo cross-check and phone-suffix disambiguation
+
+- When any required field appears missing or unclear, search all photos for the exact complete waybill number before excluding the order. A repeated image with the same complete waybill can provide a clearer view; use that image as the representative filename when it shows the same order clearly.
+- Recheck each field from the label crop, enlarging, rotating, or improving contrast when helpful. OCR blanks are prompts for visual review, not proof that the printed field is absent. If the original image clearly shows a value, fill it instead of writing “未识别” or excluding the order.
+- Distinguish the recipient line from the privacy/virtual-number line. The number printed beside “隐私号码” and “转” is a relay number; do not use its last four digits as the recipient phone suffix. Read the four digits at the end of the masked recipient phone on the recipient line. If the recipient line itself has no readable suffix, mark that field unresolved or follow the incomplete-record rule.
+- In photos containing more than one label, associate a field only with the same label crop whose complete waybill matches the row. Do not borrow adjacent-label details.
+- If the user explicitly asks to restore an incomplete order, include it as requested and mark only the unreadable fields “未识别”; explain the exception on the audit sheet. Do not invent missing values.
 
 ## Ledger rules
 
