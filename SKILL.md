@@ -2,7 +2,7 @@
 name: parcel-label-audit
 description: Organize and independently audit parcel shipping labels from image folders into spreadsheets. Use when extracting recipient, waybill, phone suffix, address, purchased items, quantities, image filenames, duplicate counts, or audit workflows from shipping-label photos.
 metadata:
-  version: "1.6"
+  version: "1.7"
 ---
 
 # Parcel Label Organization and Audit
@@ -11,7 +11,7 @@ Use this skill for parcel-label photo batches that need a structured ledger and 
 
 ## Version updates
 
-- The current release is `1.6`.
+- The current release is `1.7`.
 - Every skill update must create a new release version. Keep the first number at `1` and increment the second number by one: `1.1` → `1.2` → `1.3` and so on (`1.10` follows `1.9`). Never overwrite or reuse a released version number.
 - For each release, update this frontmatter, the repository README, and the changelog; archive that release's `SKILL.md`, `README.md`, and `CHANGELOG.md` under `versions/<version>/`; create a matching Git commit and `v<version>` tag; then push the commit and tag to both configured Gitee and GitHub destinations when dual-push is enabled.
 - Preserve older version directories and tags. Keep the root `SKILL.md` as the current installable version.
@@ -64,5 +64,6 @@ After edits, inspect the saved workbook independently of the OCR result. Check:
 6. Addresses preserve the image's confirmed locality wording; uncertain or absent details were not guessed.
 7. Every image filename exists and corresponds to the row. Skipped and OCR-misread candidates have an audit reason.
 8. The saved workbook opens, the ledger and audit findings agree, and a final preview shows no clipped or unreadable content.
+9. Run a full scan of every required-field cell marked “未识别” before delivery. For each row, use its complete waybill to find all same-waybill photos, inspect the original field area at readable scale, and compare frames; OCR blanks or an earlier selected crop are not sufficient. Write back every character that is clear, including uncommon names and characters. Do not infer from neighboring labels, common-name lists, or context. If the field is absent, use “未提供”; if it is printed but remains unreadable after all same-waybill photos are checked, retain “未识别” and record the waybill, field, evidence filenames, and reason. Re-scan the final workbook and report the remaining unresolved count; no clearly readable value may remain marked “未识别”.
 
-Record counts and findings in an audit sheet, including source image count, OCR candidates, confirmed labels, included rows, incomplete included orders with missing fields and remarks, justified non-order exclusions, rejected misreads, corrections made, completeness reconciliation (sequence gaps and confirmed/ledger set equality), unresolved image candidates, and check results. Deliver the corrected workbook and summarize unresolved limitations without asking the user to perform routine visual inspection.
+Record counts and findings in an audit sheet, including source image count, OCR candidates, confirmed labels, included rows, incomplete included orders with missing fields and remarks, justified non-order exclusions, rejected misreads, corrections made, completeness reconciliation (sequence gaps and confirmed/ledger set equality), unresolved image candidates, and check results. Include the full review of “未识别” fields: number checked, corrections made, remaining unresolved waybills/fields, evidence filenames, and reasons. Deliver the corrected workbook and summarize unresolved limitations without asking the user to perform routine visual inspection.
